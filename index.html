@@ -509,6 +509,29 @@ footer a:hover { color: var(--accent); }
   .skills-grid { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 0.3rem; align-items: flex-start; }
 }
+.hobby-subheading { font-family: var(--font-sans); font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-mid); margin: 0 0 1.2rem; }
+.hobby-grid { display: grid; gap: 1.2rem; }
+.hobby-grid--sketch { grid-template-columns: repeat(2, 1fr); }
+.hobby-grid--cooking { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; }
+.hobby-fig { margin: 0; overflow: hidden; border-radius: 10px; background: var(--bg-alt); box-shadow: 0 2px 14px rgba(0,0,0,0.07); transition: transform 0.25s, box-shadow 0.25s; }
+.hobby-fig:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.13); }
+.hobby-fig img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+.hobby-fig figcaption { padding: 0.65rem 0.9rem; font-size: 0.82rem; color: var(--fg-muted); font-family: var(--font-sans); letter-spacing: 0.02em; }
+.hobby-grid--cooking .hobby-fig { flex: 0 1 calc(33.333% - 0.8rem); min-width: 200px; }
+@media (max-width: 480px) { .hobby-grid--cooking .hobby-fig { flex: 0 1 100%; } }
+.cook-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.cook-tab { padding: 0.38rem 1.1rem; border: 1.5px solid var(--accent-mid); border-radius: 20px; background: transparent; color: var(--accent-mid); font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.cook-tab.active, .cook-tab:hover { background: var(--accent-mid); color: #fff; }
+.cook-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.93); z-index: 1000; display: flex; align-items: center; justify-content: center; gap: 1.5rem; padding: 2rem; }
+.cook-lightbox[hidden] { display: none !important; }
+.cook-lb-inner { display: flex; flex-direction: column; align-items: center; }
+.cook-lb-img { max-height: 78vh; max-width: 76vw; border-radius: 10px; object-fit: contain; }
+.cook-lb-caption { color: rgba(255,255,255,0.85); margin-top: 0.9rem; font-family: var(--font-sans); font-size: 0.9rem; letter-spacing: 0.04em; text-align: center; }
+.cook-lb-close { position: absolute; top: 1.2rem; right: 1.5rem; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; opacity: 0.7; transition: opacity 0.2s; line-height: 1; }
+.cook-lb-close:hover { opacity: 1; }
+.cook-lb-prev, .cook-lb-next { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 50%; color: #fff; width: 3rem; height: 3rem; font-size: 1.8rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0; }
+.cook-lb-prev:hover, .cook-lb-next:hover { background: rgba(255,255,255,0.25); }
+@media (max-width: 600px) { .cook-lb-prev, .cook-lb-next { display: none; } .cook-lb-img { max-width: 95vw; } }
 </style>
 
 <!-- TOP NAV -->
@@ -521,6 +544,7 @@ footer a:hover { color: var(--accent); }
     <li><a href="#talks">Presentations</a></li>
     <li><a href="#teaching">Teaching</a></li>
     <li><a href="#news">News</a></li>
+    <li><a href="#hobbies">Hobbies</a></li>
   </ul>
   <div class="nav-social">
     <a href="https://scholar.google.com/citations?user=NT5aGT0AAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
@@ -890,6 +914,51 @@ footer a:hover { color: var(--accent); }
   </div>
 </section>
 
+<!-- HOBBIES -->
+<section id="hobbies">
+  <div class="section-inner">
+    <h2 class="section-title">Hobbies</h2>
+    <h3 class="hobby-subheading">Sketching</h3>
+    <div class="hobby-grid hobby-grid--sketch">
+      <figure class="hobby-fig"><img src="files/sketch_elephant.jpg" alt="Pencil sketch of an elephant" loading="lazy"><figcaption>Elephant</figcaption></figure>
+      <figure class="hobby-fig"><img src="files/sketch_budgies.jpg" alt="Pencil sketch of budgies" loading="lazy"><figcaption>Budgies</figcaption></figure>
+      <figure class="hobby-fig"><img src="files/sketch_landscape.jpg" alt="Pencil sketch of a landscape" loading="lazy"><figcaption>Landscape</figcaption></figure>
+      <figure class="hobby-fig"><img src="files/sketch_arch.jpg" alt="Pencil sketch of architecture" loading="lazy"><figcaption>Architecture</figcaption></figure>
+    </div>
+    <h3 class="hobby-subheading" style="margin-top:3.5rem;">Cooking</h3>
+    <p class="prose" style="margin-bottom:1.5rem;">I love recreating Middle Eastern dishes, experimenting with global cuisines, and making no-bake desserts.</p>
+    <div class="cook-tabs" role="tablist">
+      <button class="cook-tab active" data-filter="all">All</button>
+      <button class="cook-tab" data-filter="mains">Mains</button>
+      <button class="cook-tab" data-filter="desserts">Desserts</button>
+    </div>
+    <div class="hobby-grid hobby-grid--cooking" id="cookGrid">
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_koshari.jpg" alt="Egyptian koshari" loading="lazy"><figcaption>Egyptian koshari</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_chicken_rice.jpg" alt="Chipotle chicken over saffron rice" loading="lazy"><figcaption>Chipotle chicken over saffron rice</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_nuts_rice.jpg" alt="Rice with toasted nuts and raisins" loading="lazy"><figcaption>Rice with toasted nuts and raisins</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_grillplatter.jpg" alt="Shish tawook and tabbouleh" loading="lazy"><figcaption>Shish tawook and tabbouleh</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_branzini.jpg" alt="Wheat-bran grilled branzino" loading="lazy"><figcaption>Wheat-bran grilled branzino</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_dolma.jpg" alt="Stuffed grape leaves" loading="lazy"><figcaption>Stuffed grape leaves</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_risotto.jpg" alt="Grilled chicken with mushroom risotto" loading="lazy"><figcaption>Grilled chicken &amp; mushroom risotto</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_mushroom_chicken.jpg" alt="Creamy mushroom chicken" loading="lazy"><figcaption>Creamy mushroom chicken</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_curry.jpg" alt="Tofu coconut curry" loading="lazy"><figcaption>Tofu coconut curry</figcaption></figure>
+      <figure class="hobby-fig" data-category="mains"><img src="files/cook_sushi.jpg" alt="Homemade sushi rolls" loading="lazy"><figcaption>Homemade sushi rolls</figcaption></figure>
+      <figure class="hobby-fig" data-category="desserts"><img src="files/cook_cheesecake.jpg" alt="Lotus Biscoff kataifi cheesecake" loading="lazy"><figcaption>Lotus Biscoff kataifi cheesecake</figcaption></figure>
+      <figure class="hobby-fig" data-category="desserts"><img src="files/cook_pistacake.jpg" alt="Chocolate pistachio date cake" loading="lazy"><figcaption>Chocolate pistachio date cake</figcaption></figure>
+      <figure class="hobby-fig" data-category="desserts"><img src="files/cook_berry.jpg" alt="Mixed berry smoothie bowl" loading="lazy"><figcaption>Mixed berry smoothie bowl</figcaption></figure>
+    </div>
+    <div id="cookLightbox" class="cook-lightbox" hidden>
+      <button class="cook-lb-close" aria-label="Close">&#x2715;</button>
+      <button class="cook-lb-prev" aria-label="Previous">&#x2039;</button>
+      <figure class="cook-lb-inner">
+        <img class="cook-lb-img" src="" alt="">
+        <figcaption class="cook-lb-caption"></figcaption>
+      </figure>
+      <button class="cook-lb-next" aria-label="Next">&#x203A;</button>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div>
@@ -1043,5 +1112,42 @@ sections.forEach(s => obs.observe(s));
     }
   }, { threshold: 0.3 });
   countObs.observe(agingSvg);
+})();
+(function(){
+  const tabs = document.querySelectorAll('.cook-tab');
+  const figs = document.querySelectorAll('#cookGrid .hobby-fig');
+  const lb = document.getElementById('cookLightbox');
+  if (!lb) return;
+  const lbImg = lb.querySelector('.cook-lb-img');
+  const lbCap = lb.querySelector('.cook-lb-caption');
+  let items = [], idx = 0;
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const f = tab.dataset.filter;
+    figs.forEach(fig => { fig.hidden = f !== 'all' && fig.dataset.category !== f; });
+  }));
+  function open(fig) {
+    items = [...figs].filter(f => !f.hidden);
+    idx = items.indexOf(fig);
+    show(idx); lb.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function show(i) {
+    lbImg.src = items[i].querySelector('img').src;
+    lbImg.alt = items[i].querySelector('img').alt;
+    lbCap.textContent = items[i].querySelector('figcaption').textContent;
+  }
+  function close() { lb.hidden = true; document.body.style.overflow = ''; }
+  figs.forEach(fig => { fig.style.cursor = 'zoom-in'; fig.addEventListener('click', () => open(fig)); });
+  lb.querySelector('.cook-lb-close').addEventListener('click', close);
+  lb.querySelector('.cook-lb-prev').addEventListener('click', () => { idx = (idx - 1 + items.length) % items.length; show(idx); });
+  lb.querySelector('.cook-lb-next').addEventListener('click', () => { idx = (idx + 1) % items.length; show(idx); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') { idx = (idx - 1 + items.length) % items.length; show(idx); }
+    if (e.key === 'ArrowRight') { idx = (idx + 1) % items.length; show(idx); }
+  });
 })();
 </script>
